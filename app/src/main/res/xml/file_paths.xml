@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <cache-path
+        name="shared_apks"
+        path="shared_apks/" />
+    <external-files-path
+        name="apk_downloads"
+        path="Download/ApkExtractor/" />
+    <external-files-path
+        name="icon_downloads"
+        path="Download/ApkExtractor/Icons/" />
+</paths>

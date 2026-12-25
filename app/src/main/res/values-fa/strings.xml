@@ -1,0 +1,164 @@
+<resources>
+    <string name="app_name">مدیریت APK</string>
+    <string name="app_subtitle">استخراج، بررسی و پشتیبان‌گیری برنامه‌ها</string>
+
+    <!-- Bottom Navigation -->
+    <string name="nav_apps">برنامه‌ها</string>
+    <string name="nav_extracted">استخراج‌شده</string>
+    <string name="nav_settings">تنظیمات</string>
+
+    <!-- Tabs -->
+    <string name="tab_installed">نصب‌شده</string>
+    <string name="tab_system">سیستمی</string>
+
+    <!-- Search & Sort -->
+    <string name="search_apps_hint">جستجوی نام برنامه یا بسته…</string>
+    <string name="clear_search">پاک کردن جستجو</string>
+    <string name="sort_name">نام</string>
+    <string name="sort_size">حجم</string>
+    <string name="sort_install_date">تاریخ نصب</string>
+    <string name="sort_update_date">به‌روزرسانی</string>
+    <string name="sort_direction_asc">مرتب‌سازی صعودی</string>
+    <string name="sort_direction_desc">مرتب‌سازی نزولی</string>
+    <string name="apps_count_format">%1$d برنامه</string>
+
+    <!-- App Row & Multi-select -->
+    <string name="action_extract">استخراج</string>
+    <string name="badge_split">چندبخشی</string>
+    <string name="badge_split_count">%1$d فایل APK</string>
+    <string name="selected_count_format">%1$d انتخاب‌شده</string>
+    <string name="action_select_all">انتخاب همه</string>
+    <string name="action_clear_selection">لغو انتخاب</string>
+    <string name="action_extract_selected">استخراج (%1$d)</string>
+    <string name="cd_app_icon">آیکون %1$s</string>
+    <string name="cd_extract_app">استخراج %1$s</string>
+    <string name="cd_more_actions">گزینه‌های بیشتر برای %1$s</string>
+    <string name="cd_refresh">تازه‌سازی</string>
+
+    <!-- Empty & Loading States -->
+    <string name="empty_apps_title">برنامه‌ای یافت نشد</string>
+    <string name="empty_apps_message">عبارت جستجو را تغییر دهید یا بین برنامه‌های نصب‌شده و سیستمی جابه‌جا شوید.</string>
+    <string name="empty_extracted_title">هنوز پشتیبانی استخراج نشده است</string>
+    <string name="empty_extracted_message">هر برنامه نصب‌شده یا سیستمی را استخراج کنید تا فایل‌های .apk یا .apks اینجا نمایش داده شوند.</string>
+    <string name="empty_extracted_action">مشاهده برنامه‌ها</string>
+    <string name="loading_apps">در حال اسکن بسته‌های نصب‌شده…</string>
+
+    <!-- App Details Bottom Sheet -->
+    <string name="action_share">اشتراک‌گذاری</string>
+    <string name="action_save_icon">ذخیره آیکون</string>
+    <string name="action_open">باز کردن</string>
+    <string name="action_uninstall">حذف نصب</string>
+    <string name="action_app_info">اطلاعات برنامه</string>
+    <string name="action_play_store">گوگل پلی</string>
+    <string name="action_inspect">بررسی</string>
+    <string name="action_delete">حذف</string>
+    <string name="action_close">بستن</string>
+    <string name="action_cancel">لغو</string>
+    <string name="action_done">تأیید</string>
+    <string name="action_confirm">تأیید</string>
+    <string name="action_copy_path">کپی مسیر</string>
+
+    <string name="details_section_info">مشخصات بسته</string>
+    <string name="details_version_name">نام نسخه</string>
+    <string name="details_version_code">کد نسخه</string>
+    <string name="details_min_sdk">حداقل SDK</string>
+    <string name="details_target_sdk">هدف SDK</string>
+    <string name="details_size">حجم کل</string>
+    <string name="details_apk_type">قالب بسته</string>
+    <string name="details_type_single">تک‌فایل APK</string>
+    <string name="details_type_split">چندبخشی (%1$d فایل)</string>
+    <string name="details_installed_date">تاریخ نصب</string>
+    <string name="details_updated_date">آخرین به‌روزرسانی</string>
+    <string name="details_apk_path">مسیر فایل APK</string>
+    <string name="details_splits_list">فایل‌های Split</string>
+    <string name="details_permissions">دسترسی‌ها (%1$d)</string>
+    <string name="details_no_permissions">هیچ دسترسی‌ای تعریف نشده است.</string>
+    <string name="details_show_all_permissions">نمایش همه %1$d دسترسی</string>
+    <string name="details_hide_permissions">پنهان کردن دسترسی‌ها</string>
+    <string name="details_system_badge">برنامه سیستمی</string>
+    <string name="details_user_badge">برنامه نصب‌شده</string>
+    <string name="unknown_value">نامشخص</string>
+    <string name="api_level_format">API %1$d</string>
+
+    <!-- Extraction Progress & Results -->
+    <string name="extracting_title">در حال استخراج…</string>
+    <string name="extracting_complete_title">استخراج با موفقیت انجام شد</string>
+    <string name="extracting_cancelled_title">استخراج لغو شد</string>
+    <string name="extracting_failed_title">استخراج با خطا پایان یافت</string>
+    <string name="extracting_item_progress">%1$d از %2$d</string>
+    <string name="extracting_split_note">در حال بسته‌بندی APK اصلی و splitها در فایل .apks</string>
+    <string name="extracting_summary_success">%1$d موفق</string>
+    <string name="extracting_summary_failed">%1$d ناموفق</string>
+    <string name="error_low_storage">فضای ذخیره‌سازی برای ذخیره این پشتیبان کافی نیست.</string>
+    <string name="error_unreadable_file">فایل APK مبدأ قابل خواندن نیست یا پیدا نشد.</string>
+    <string name="error_folder_permission">دسترسی به پوشه انتخاب‌شده ممکن نیست. دوباره در تنظیمات انتخاب کنید.</string>
+    <string name="error_generic_extract">خطا در استخراج: %1$s</string>
+    <string name="error_open_app">این برنامه صفحه قابل اجرا ندارد.</string>
+    <string name="error_play_store">امکان باز کردن گوگل پلی یا مرورگر نیست.</string>
+    <string name="error_share_failed">آماده‌سازی فایل برای اشتراک‌گذاری ناموفق بود.</string>
+    <string name="error_delete_failed">حذف فایل ناموفق بود.</string>
+    <string name="error_save_icon">ذخیره آیکون برنامه با فرمت PNG ناموفق بود.</string>
+    <string name="error_uninstall_system">برنامه‌های سیستمی معمولاً بدون غیرفعال‌سازی از طریق اطلاعات برنامه قابل حذف نیستند.</string>
+    <string name="error_inspect_archive">خواندن محتوای آرشیو ناموفق بود.</string>
+    <string name="msg_icon_saved">آیکون PNG ذخیره شد: %1$s</string>
+    <string name="msg_path_copied">مسیر فایل APK کپی شد</string>
+    <string name="msg_file_deleted">پشتیبان حذف شد</string>
+    <string name="msg_folder_updated">پوشه پشتیبان‌گیری به‌روزرسانی شد</string>
+    <string name="msg_folder_reset">به پوشه پیش‌فرض Download/ApkExtractor بازگردانده شد</string>
+    <string name="msg_extraction_saved">ذخیره شد: %1$s</string>
+    <string name="msg_share_preparing">در حال آماده‌سازی فایل برای اشتراک‌گذاری…</string>
+
+    <!-- Extracted Screen -->
+    <string name="extracted_subtitle_default">Download/ApkExtractor</string>
+    <string name="extracted_files_summary">%1$d فایل • %2$s</string>
+    <string name="delete_confirm_title">حذف پشتیبان؟</string>
+    <string name="delete_confirm_message">فایل %1$s به‌طور کامل از پوشه پشتیبان حذف خواهد شد.</string>
+    <string name="archive_inspector_title">محتوای آرشیو</string>
+    <string name="archive_total_entries">%1$d مورد • %2$s بدون فشرده‌سازی</string>
+    <string name="archive_split_bundle_note">بسته چندبخشی (.apks) شامل فایل اصلی و splitها</string>
+    <string name="archive_single_apk_note">بسته تکی اندروید (.apk)</string>
+    <string name="archive_no_entries">موردی در آرشیو یافت نشد.</string>
+    <string name="extracted_compliance_note">نصب درون‌برنامه‌ای APK برای سازگاری با برنامه Creator گوگل پلی غیرفعال است. می‌توانید فایل‌ها را بررسی یا اشتراک‌گذاری کنید.</string>
+
+    <!-- Settings Screen -->
+    <string name="settings_subtitle">شخصی‌سازی ظاهر، زبان و قالب پشتیبان‌گیری</string>
+    <string name="settings_section_language">زبان</string>
+    <string name="settings_language_label">زبان برنامه</string>
+    <string name="lang_system">سیستم</string>
+    <string name="lang_english">English</string>
+    <string name="lang_persian">فارسی</string>
+
+    <string name="settings_section_appearance">ظاهر</string>
+    <string name="settings_theme_label">پوسته</string>
+    <string name="theme_system">سیستم</string>
+    <string name="theme_light">روشن</string>
+    <string name="theme_dark">تیره</string>
+    <string name="settings_accent_label">رنگ تاکیدی</string>
+    <string name="accent_indigo">نیلی</string>
+    <string name="accent_emerald">زمردی</string>
+    <string name="accent_violet">بنفش</string>
+    <string name="accent_orange">نارنجی</string>
+    <string name="settings_dynamic_color">رنگ پویا</string>
+    <string name="settings_dynamic_color_desc">تطبیق رنگ‌ها با تصویر زمینه (اندروید ۱۲ به بالا)</string>
+    <string name="settings_dynamic_unavailable">نیازمند اندروید ۱۲ یا جدیدتر</string>
+
+    <string name="settings_section_storage">استخراج و پشتیبان‌گیری</string>
+    <string name="settings_save_folder">پوشه ذخیره‌سازی</string>
+    <string name="settings_folder_default">پیش‌فرض: Download/ApkExtractor</string>
+    <string name="settings_folder_custom">پوشه دلخواه: %1$s</string>
+    <string name="settings_choose_folder">انتخاب پوشه</string>
+    <string name="settings_reset_folder">حالت پیش‌فرض</string>
+    <string name="settings_filename_format">قالب نام فایل</string>
+    <string name="settings_filename_format_desc">مشخص کنید چه اطلاعاتی در نام فایل استخراج‌شده قرار گیرد</string>
+    <string name="token_app_name">نام برنامه</string>
+    <string name="token_package_name">نام بسته</string>
+    <string name="token_version_name">نام نسخه</string>
+    <string name="token_version_code">کد نسخه</string>
+    <string name="settings_filename_preview">پیش‌نمایش:</string>
+
+    <string name="settings_section_about">درباره برنامه</string>
+    <string name="settings_about_version">نسخه %1$s</string>
+    <string name="settings_about_privacy_title">آفلاین و کاملاً خصوصی</string>
+    <string name="settings_about_privacy_desc">بدون مجوز اینترنت، بدون تبلیغات، بدون ردیابی و بدون نیاز به روت. تمام عملیات روی دستگاه شما انجام می‌شود.</string>
+    <string name="settings_about_install_notice">توجه: نصب مستقیم درون‌برنامه‌ای (REQUEST_INSTALL_PACKAGES) برای سازگاری با برنامه Creator گوگل پلی حذف شده است. فایل‌های .apk و .apks را می‌توانید بررسی و با FileProvider به اشتراک بگذارید.</string>
+</resources>

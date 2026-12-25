@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="indigo_primary">#FF4F46E5</color>
+    <color name="teal_secondary">#FF14B8A6</color>
+    <color name="light_background">#FFF8F9FC</color>
+    <color name="dark_background">#FF0F1117</color>
+</resources>
