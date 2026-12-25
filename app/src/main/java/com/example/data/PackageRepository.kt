@@ -9,11 +9,97 @@ import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
 import android.provider.Settings
+import org.json.JSONArray
+import org.json.JSONObject
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.File
 
 class PackageRepository(private val context: Context) {
+
+    private val cachePrefs by lazy {
+        context.getSharedPreferences("installed_apps_cache", Context.MODE_PRIVATE)
+    }
+    private val cacheKey = "apps_json"
+
+    /** Returns the last successfully scanned app list, if one is available. */
+    suspend fun loadCachedApps(): List<AppInfoModel> = withContext(Dispatchers.IO) {
+        try {
+            val raw = cachePrefs.getString(cacheKey, null) ?: return@withContext emptyList()
+            val array = JSONArray(raw)
+            buildList {
+                for (i in 0 until array.length()) {
+                    val item = array.optJSONObject(i) ?: continue
+                    val permissionsJson = item.optJSONArray("permissions") ?: JSONArray()
+                    val permissions = buildList {
+                        for (j in 0 until permissionsJson.length()) {
+                            permissionsJson.optString(j).takeIf { it.isNotBlank() }?.let(::add)
+                        }
+                    }
+                    val splitsJson = item.optJSONArray("splits") ?: JSONArray()
+                    val splits = buildList {
+                        for (j in 0 until splitsJson.length()) {
+                            splitsJson.optString(j).takeIf { it.isNotBlank() }?.let(::add)
+                        }
+                    }
+                    val packageName = item.optString("packageName").takeIf { it.isNotBlank() } ?: continue
+                    val sourceDir = item.optString("sourceDir")
+                    if (sourceDir.isBlank()) continue
+                    add(
+                        AppInfoModel(
+                            label = item.optString("label", packageName),
+                            packageName = packageName,
+                            versionName = item.optString("versionName", "—"),
+                            versionCode = item.optLong("versionCode"),
+                            isSystemApp = item.optBoolean("isSystemApp"),
+                            minSdk = item.optInt("minSdk"),
+                            targetSdk = item.optInt("targetSdk"),
+                            firstInstallTime = item.optLong("firstInstallTime"),
+                            lastUpdateTime = item.optLong("lastUpdateTime"),
+                            sourceDir = sourceDir,
+                            splitSourceDirs = splits,
+                            totalSizeBytes = item.optLong("totalSizeBytes"),
+                            requestedPermissions = permissions,
+                        )
+                    )
+                }
+            }
+        } catch (_: Exception) {
+            emptyList()
+        }
+    }
+
+    /** Persist only a completed package scan so an interrupted scan cannot replace a good cache. */
+    suspend fun saveCachedApps(apps: List<AppInfoModel>) = withContext(Dispatchers.IO) {
+        try {
+            val array = JSONArray()
+            apps.forEach { app ->
+                val permissions = JSONArray().apply { app.requestedPermissions.forEach(::put) }
+                val splits = JSONArray().apply { app.splitSourceDirs.forEach(::put) }
+                array.put(
+                    JSONObject().apply {
+                        put("label", app.label)
+                        put("packageName", app.packageName)
+                        put("versionName", app.versionName)
+                        put("versionCode", app.versionCode)
+                        put("isSystemApp", app.isSystemApp)
+                        put("minSdk", app.minSdk)
+                        put("targetSdk", app.targetSdk)
+                        put("firstInstallTime", app.firstInstallTime)
+                        put("lastUpdateTime", app.lastUpdateTime)
+                        put("sourceDir", app.sourceDir)
+                        put("splits", splits)
+                        put("totalSizeBytes", app.totalSizeBytes)
+                        put("permissions", permissions)
+                    }
+                )
+            }
+            cachePrefs.edit().putString(cacheKey, array.toString()).apply()
+        } catch (_: Exception) {
+            // Cache failures must never block the installed-app list.
+        }
+    }
+
 
     suspend fun loadAllApps(): List<AppInfoModel> = withContext(Dispatchers.IO) {
         val pm = context.packageManager
