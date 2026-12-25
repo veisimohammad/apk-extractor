@@ -1,6 +1,5 @@
 {
   "name": "APK Manager",
   "description": "Extract, inspect, share, and back up installed and system Android apps with split APK (.apks) support, Material 3 theming, and full English & Persian localization.",
-  "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+  "requestFramePermissions": []
 }
