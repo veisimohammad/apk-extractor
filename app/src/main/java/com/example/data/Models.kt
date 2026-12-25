@@ -19,7 +19,7 @@ enum class LanguageOption(val tag: String) {
 
     companion object {
         fun fromTag(value: String?): LanguageOption =
-            entries.firstOrNull { it.tag == value } ?: SYSTEM
+            entries.firstOrNull { it.tag == value } ?: PERSIAN
     }
 }
 
@@ -61,7 +61,7 @@ enum class FileNameToken(val key: String) {
 }
 
 data class UserPreferences(
-    val language: LanguageOption = LanguageOption.SYSTEM,
+    val language: LanguageOption = LanguageOption.PERSIAN,
     val themeMode: ThemeMode = ThemeMode.SYSTEM,
     val accentColor: AccentColor = AccentColor.INDIGO,
     val useDynamicColor: Boolean = false,
