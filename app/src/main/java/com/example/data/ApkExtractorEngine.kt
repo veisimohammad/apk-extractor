@@ -205,7 +205,7 @@ class ApkExtractorEngine(private val context: Context) {
         return try {
             destination.outputStream.use { rawOut ->
                 if (app.isSplitApk) {
-                    writeApksBundle(sourceFiles, rawOut, totalBytes, onFileFraction)
+                    writeApksBundle(sourceFiles, rawOut, totalBytes, app.label, onFileFraction)
                 } else {
                     writeSingleApk(sourceFiles.first(), rawOut, totalBytes, onFileFraction)
                 }
@@ -293,6 +293,7 @@ class ApkExtractorEngine(private val context: Context) {
         sourceFiles: List<File>,
         rawOut: OutputStream,
         totalBytes: Long,
+        appLabel: String,
         onProgress: (Float) -> Unit,
     ) {
         val buffer = ByteArray(bufferSize)
@@ -305,7 +306,13 @@ class ApkExtractorEngine(private val context: Context) {
                 coroutineContext.ensureActive()
                 if (cancelFlag.get()) throw CancellationException("User cancelled")
 
-                val rawEntryName = if (index == 0) "base.apk" else file.name
+                // Keep every original APK part; only make archive entry names easier to identify.
+                val appFilePrefix = sanitize(appLabel).ifBlank { "app" }
+                val rawEntryName = if (index == 0) {
+                    appFilePrefix + ".apk"
+                } else {
+                    appFilePrefix + "_" + file.name
+                }
                 var entryName = rawEntryName
                 var suffix = 1
                 while (!usedNames.add(entryName)) {
@@ -555,7 +562,7 @@ class ApkExtractorEngine(private val context: Context) {
             resetCancel()
             FileOutputStream(target).use { out ->
                 if (app.isSplitApk) {
-                    writeApksBundle(sourceFiles, out, total) {}
+                    writeApksBundle(sourceFiles, out, total, app.label) {}
                 } else {
                     writeSingleApk(sourceFiles.first(), out, total) {}
                 }
