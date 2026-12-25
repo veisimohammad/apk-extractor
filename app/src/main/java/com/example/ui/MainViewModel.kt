@@ -92,6 +92,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     val shareIntents: SharedFlow<Intent> = _shareIntents.asSharedFlow()
 
     private var extractionJob: Job? = null
+    private var appsRefreshJob: Job? = null
 
     val appsUiState: StateFlow<AppsUiState> = combine(
         _allApps,
@@ -149,7 +150,15 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), AppsUiState())
 
     init {
-        refreshApps()
+        viewModelScope.launch {
+            // Show the last known list immediately; refresh it quietly in the background.
+            val cached = packageRepository.loadCachedApps()
+            if (cached.isNotEmpty()) {
+                _allApps.value = cached
+                _isLoadingApps.value = false
+            }
+            refreshApps()
+        }
         viewModelScope.launch {
             preferences.collect {
                 refreshExtractedFiles()
@@ -158,12 +167,21 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun refreshApps() {
-        viewModelScope.launch {
-            _isLoadingApps.value = true
+        if (appsRefreshJob?.isActive == true) return
+        appsRefreshJob = viewModelScope.launch {
+            // Do not replace a usable cached list with a full-screen loading state.
+            if (_allApps.value.isEmpty()) _isLoadingApps.value = true
             val loaded = packageRepository.loadAllApps()
-            _allApps.value = loaded
-            _selectedPackages.update { current -> current.filter { pkg -> loaded.any { it.packageName == pkg } }.toSet() }
-            _detailApp.update { current -> current?.let { c -> loaded.firstOrNull { it.packageName == c.packageName } } }
+            if (loaded.isNotEmpty() || _allApps.value.isEmpty()) {
+                _allApps.value = loaded
+                packageRepository.saveCachedApps(loaded)
+                _selectedPackages.update { current ->
+                    current.filter { pkg -> loaded.any { it.packageName == pkg } }.toSet()
+                }
+                _detailApp.update { current ->
+                    current?.let { selected -> loaded.firstOrNull { it.packageName == selected.packageName } }
+                }
+            }
             _isLoadingApps.value = false
         }
     }
